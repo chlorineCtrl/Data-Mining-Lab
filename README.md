@@ -31,9 +31,10 @@ Exam: Saturday, 26 December 2026, 3:00 PM reporting · Lab Room 709 · 90 minute
 - `01_work/` — working copies (edit here, never `00_base/`).
 - `02_datasets/` — tiny `.dat` fixtures + `EXPECTED.md`.
 - `quickcheck.py` — stdlib-only sanity checks (12/12 pass). Run: `python quickcheck.py`.
+- `03_exam_copies/` — **the 4 stripped, ready-to-submit exam copies** with commented `# HOOK-` blocks and likely-question keywords inline.
 - `99_backup/usb_kit_backup.zip` — zip backup of the kit.
 
-Note: the originals' `__main__` blocks run benchmarks/plots requiring a `datasets/` folder, so **do not run the base files directly** — use `quickcheck.py` or import the entry point.
+Note: the originals' `__main__` blocks run benchmarks/plots requiring a `datasets/` folder, so **do not run the `00_base` files directly** — use `quickcheck.py` or the `03_exam_copies` versions (which have a simple editable `__main__`).
 
 ## Session / chat history (`sessions/`)
 
@@ -51,5 +52,5 @@ Note: the originals' `__main__` blocks run benchmarks/plots requiring a `dataset
 
 1. Read `PRACTICE_STATUS.md` and `EXAM_INSTRUCTIONS.md`.
 2. Open `LIKELY_MODIFICATION_HOOKS.md` and `usb_kit/CHEATSHEET.md`.
-3. Copy `usb_kit/00_base/*.py` + `usb_kit/quickcheck.py` into a folder, run `python quickcheck.py`.
+3. Copy `usb_kit/03_exam_copies/*.py` + `usb_kit/quickcheck.py` into a folder, run `python quickcheck.py`.
 4. Read the chat transcript `sessions/transcripts/03_midterm_2_apriori_prep.md` for the lessons.

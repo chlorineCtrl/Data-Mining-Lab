@@ -10,17 +10,23 @@ Offline sanity checks for the four Data Mining base algorithms.
 Usage (from the folder containing the .py files):
     python quickcheck.py
 """
+import math
 import os
 import sys
+from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Import priority: current working directory, this file's folder, exam copies,
+# base copies, working copies, then the parent folder.
 CANDIDATE_DIRS = [
+    os.getcwd(),
     HERE,
+    os.path.join(HERE, "03_exam_copies"),
     os.path.join(HERE, "00_base"),
     os.path.join(HERE, "01_work"),
     os.path.dirname(HERE),
 ]
-for _p in CANDIDATE_DIRS:
+for _p in reversed(CANDIDATE_DIRS):
     if os.path.isdir(_p) and _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -39,6 +45,23 @@ def check(name, fn):
 
 def mod(name):
     return __import__(name)
+
+
+def brute_force(sequences, min_count):
+    """Independent reference: every subsequence, support = number of sequences containing it."""
+    support = defaultdict(set)
+    for seq_id, seq in enumerate(sequences):
+        subseqs = {()}
+        for item in seq:
+            subseqs |= {s + (item,) for s in subseqs}
+        for subseq in subseqs:
+            if subseq:
+                support[subseq].add(seq_id)
+    return {
+        subseq: len(ids)
+        for subseq, ids in support.items()
+        if len(ids) >= min_count
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -118,8 +141,8 @@ def gsp_order_vs_bruteforce():
     gs = mod("gsp")
     seqs = [(1, 2, 3), (2, 1, 3), (1, 3, 2), (1, 2, 3), (3, 2, 1)]
     for min_sup in (0.4, 0.6):
-        min_count = __import__("math").ceil(min_sup * len(seqs))
-        assert gs.gsp(seqs, min_sup) == gs.brute_force(seqs, min_count), min_sup
+        min_count = math.ceil(min_sup * len(seqs))
+        assert gs.gsp(seqs, min_sup) == brute_force(seqs, min_count), min_sup
 
 
 def gsp_edges():
@@ -142,8 +165,8 @@ def prefixspan_order_vs_bruteforce():
     ps = mod("prefixspan")
     seqs = [(1, 2, 3), (2, 1, 3), (1, 3, 2), (1, 2, 3), (3, 2, 1)]
     for min_sup in (0.4, 0.6):
-        min_count = __import__("math").ceil(min_sup * len(seqs))
-        assert ps.prefixspan(seqs, min_sup) == ps.brute_force(seqs, min_count), min_sup
+        min_count = math.ceil(min_sup * len(seqs))
+        assert ps.prefixspan(seqs, min_sup) == brute_force(seqs, min_count), min_sup
 
 
 def prefixspan_edges():
