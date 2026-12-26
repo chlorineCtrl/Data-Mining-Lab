@@ -5,6 +5,7 @@
 ```
 usb_kit/
 ├── README_FIRST.md            <- this file
+├── EXAM_HALL_GUIDE.md         <- ★ step-by-step: from USB copy to submission ★
 ├── CHEATSHEET.md              <- entry points, maps, traps (read in last minutes)
 ├── LIKELY_MODIFICATION_HOOKS.md <- full hook tables per algorithm
 ├── SNIPPETS.md                <- reusable edit patterns
@@ -41,6 +42,9 @@ In the exam hall:
 5. Run `quickcheck.py` to check base behavior wasn't broken by your edit.
 
 ## Exam morning / lab PC — do this
+
+> Full step-by-step exam-hall walkthrough (startup, process, troubleshooting, time targets):
+> **`EXAM_HALL_GUIDE.md`**. Short version below.
 
 1. Copy the **4 `.py` files from `03_exam_copies/`** plus `quickcheck.py` to a folder on the
    lab PC (e.g., `Desktop\midterm2\`). Leave the USB untouched.

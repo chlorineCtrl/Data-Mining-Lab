@@ -14,7 +14,8 @@ Full hook tables: `LIKELY_MODIFICATION_HOOKS.md`.
 - `min_sup` is a **fraction** in all four. Denominator for support % is always the **original** `len(data)`.
 - Itemsets (Apriori, FP-Growth): item order irrelevant → loader does `tuple(sorted(set(...)))`.
 - Sequences (GSP, PrefixSpan): order matters → but loader ALSO sorts+sets per line (trap!).
-- Do **not** run the files directly (`__main__` runs benchmarks needing `datasets/`). Use `quickcheck.py` or import.
+- Do **not** run the `00_base/` files directly (`__main__` runs benchmarks needing `datasets/`).
+  The `03_exam_copies/` files ARE safe to run directly (simple editable `__main__`), or use `quickcheck.py` / import.
 
 ## Apriori — `apriori_trie` lines 208–240
 
